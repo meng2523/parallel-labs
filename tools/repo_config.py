@@ -7,4 +7,4 @@
     python tools/build_three.py      # три отдельных отчёта
 """
 
-REPO_URL = "https://github.com/<ваш-логин>/parallel-labs"
+REPO_URL = "https://github.com/meng2523/parallel-labs"

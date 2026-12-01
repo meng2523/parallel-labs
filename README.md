@@ -51,16 +51,15 @@
    git config user.email "you@example.com"
    git commit --amend --reset-author --no-edit
    ```
-4. Адрес репозитория подставляется в отчёты из файла `tools/repo_config.py`.
-   Замените в нём `<ваш-логин>` на свой логин и пересоберите отчёты:
+4. Адрес репозитория задан в файле `tools/repo_config.py`
+   (`REPO_URL = "https://github.com/meng2523/parallel-labs"`) и подставляется
+   во все отчёты. Если репозиторий переедет, измените строку и пересоберите
+   отчёты:
 
    ```powershell
    python tools/build_report.py   # сводный отчёт
    python tools/build_three.py    # три отдельных отчёта
    ```
-
-   Либо просто замените `<ваш-логин>` в готовых DOCX средствами Word
-   (Ctrl+H, «Заменить всё»).
 
 ## Состав проекта
 
