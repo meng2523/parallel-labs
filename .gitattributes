@@ -1,0 +1,14 @@
+# Нормализация переводов строк
+* text=auto
+
+# POSIX-слой — это C++, а не C
+compat/*.h linguist-language=C++
+
+# Скрипты сборки графиков, схем и отчётов — вспомогательные инструменты,
+# а не решение лабораторных работ (решение — C++ в каталогах lab1/lab2).
+*.py   linguist-detectable=false
+*.ps1  linguist-detectable=false
+
+# Готовые отчёты, рисунки и данные измерений не учитываем как код
+report/** linguist-documentation
+runs/**   linguist-documentation
