@@ -1,0 +1,21 @@
+# Артефакты сборки MSVC
+lab1/build/
+lab2/build/
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Результаты работы программ (создаются при запуске)
+lab2/out/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# Служебные файлы IDE и ОС
+.vs/
+Thumbs.db
+desktop.ini
