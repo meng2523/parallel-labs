@@ -52,14 +52,20 @@ if ($LASTEXITCODE -ne 0) { throw "Current directory is not a git repository: $ro
 & $git config user.email $Email
 Write-Host "author: $Name <$Email>"
 
-# --- 2. переписываем автора уже сделанного коммита
+# --- 2. TLS: путь к git может содержать не-ASCII символы (например, «程序根目录»),
+#     и тогда schannel не может открыть ca-bundle.crt (Unknown error 123).
+#     Бэкенд openssl читает тот же файл без проблем.
+& $git config http.sslBackend openssl
+Write-Host "http.sslBackend = openssl"
+
+# --- 3. переписываем автора уже сделанного коммита
 $null = & $git rev-parse --verify HEAD 2>$null
 if ($LASTEXITCODE -eq 0) {
     & $git commit --amend --reset-author --no-edit | Out-Null
     Write-Host "existing commit author updated"
 }
 
-# --- 3. remote origin
+# --- 4. remote origin
 $url = "https://github.com/$Login/$RepoName.git"
 $existing = & $git remote 2>$null
 if ($existing -contains "origin") {
@@ -70,11 +76,11 @@ if ($existing -contains "origin") {
     Write-Host "remote origin added: $url"
 }
 
-# --- 4. ветка main
+# --- 5. ветка main
 & $git branch -M main
 Write-Host "branch: main"
 
-# --- 5. отправка
+# --- 6. отправка
 if ($NoPush) {
     Write-Host "-NoPush: push skipped"
 } else {
